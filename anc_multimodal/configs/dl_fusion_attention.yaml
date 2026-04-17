@@ -1,0 +1,9 @@
+model:
+  type: "fusion_attention"
+  fusion:
+    method: "attention"
+    embed_dim: 64
+    num_heads: 4
+
+experiment:
+  name: "dl_fusion_attention"

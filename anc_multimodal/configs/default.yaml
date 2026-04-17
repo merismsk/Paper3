@@ -1,0 +1,85 @@
+experiment:
+  log_interval: 1
+  name: default
+  noise_scenarios:
+  - frequencies:
+    - 100
+    - 200
+    label: stationary
+    type: sine
+  - frequencies:
+    - 100
+    - 200
+    - 400
+    label: non_stationary
+    type: non_stationary
+  - frequencies:
+    - 50
+    - 80
+    label: vibration_heavy
+    snr_db: 10
+    type: mixed
+  output_dir: outputs
+  save_checkpoints: true
+model:
+  controller:
+    activation: relu
+    cnn_channels:
+    - 32
+    - 64
+    hidden_dims:
+    - 128
+    - 64
+    type: cnn
+  filter_order: 64
+  fusion:
+    embed_dim: 64
+    method: attention
+    num_heads: 4
+  fxlms:
+    mu: 0.01
+  type: fusion_attention
+simulation:
+  duration: 2.0
+  fs: 16000
+  noise:
+    frequencies:
+    - 100
+    - 200
+    snr_db: 20
+    type: mixed
+  primary_path:
+    decay_rate: 0.05
+    delay_samples: 15
+    order: 64
+  secondary_path:
+    decay_rate: 0.08
+    delay_samples: 8
+    order: 32
+  seed: 42
+  sensors:
+    accel_lowpass_cutoff: 500
+    accel_noise_std: 0.02
+    mic_noise_std: 0.01
+    vibration_coupling: 0.3
+evaluation:
+  eval_seed: 42
+  primary_metric: physical
+  report_metrics:
+  - physical
+  - direct
+  report_test_aggregate: true
+training:
+  batch_size: 16
+  chunk_size: 512
+  chunk_stride: 4096
+  epochs: 50
+  lr: 0.001
+  num_scenarios: 100
+  num_workers: 0
+  persistent_workers: false
+  patience: 10
+  scheduler: cosine
+  train_ratio: 0.7
+  val_ratio: 0.15
+  weight_decay: 0.0001

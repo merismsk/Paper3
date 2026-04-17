@@ -1,0 +1,7 @@
+model:
+  type: "dl_miconly"
+  controller:
+    type: "cnn"
+
+experiment:
+  name: "dl_miconly"

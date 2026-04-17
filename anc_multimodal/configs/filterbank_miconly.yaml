@@ -1,0 +1,38 @@
+model:
+  type: "filterbank_miconly"
+  filter_order: 64
+  filter_bank:
+    K: 8
+    trainable_filters: false
+    temperature_start: 2.0
+    temperature_end: 0.5
+    residual_scale_init: 0.1
+    gate_hidden_dim: 64
+  controller:
+    type: mlp
+    hidden_dims: [128, 64]
+  fusion:
+    embed_dim: 64
+  fxlms:
+    mu: 0.01
+    mu_real: 0.0001
+
+training:
+  epochs: 50
+  num_scenarios: 100
+  batch_size: 16
+  chunk_size: 512
+  chunk_stride: 256
+  lr: 0.0005
+  weight_decay: 0.0001
+  patience: 15
+
+simulation:
+  fs: 16000
+  duration: 2.0
+  seed: 42
+  sensors:
+    mic_noise_std: 0.01
+    accel_noise_std: 0.02
+    accel_lowpass_cutoff: 500
+    vibration_coupling: 0.3

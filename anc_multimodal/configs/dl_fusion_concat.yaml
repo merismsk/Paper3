@@ -1,0 +1,7 @@
+model:
+  type: "fusion_concat"
+  fusion:
+    method: "concat"
+
+experiment:
+  name: "dl_fusion_concat"

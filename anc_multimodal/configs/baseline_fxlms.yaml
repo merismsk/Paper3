@@ -1,0 +1,5 @@
+model:
+  type: "fxlms"
+
+experiment:
+  name: "baseline_fxlms"
